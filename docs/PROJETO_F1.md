@@ -1,9 +1,8 @@
 # F1 DATA CENTER --- Documento central do projeto
 
-**Versão:** 2.4\
-**Status:** base 1970–2025 importada e validada; temporada 2026 em andamento
-(etapas concluídas importadas; títulos de pilotos e construtores já garantidos
-matematicamente por Antonelli e Mercedes). As poles e voltas rápidas de
+**Versão:** 2.5\
+**Status:** base 1970–2026 importada e validada; temporada 2026 encerrada
+(23 GPs e 6 sprints; campeões Antonelli e Mercedes). As poles e voltas rápidas de
 1970–2003, ausentes na fonte primária, foram complementadas com proveniência
 (Wikipédia pt em 1972–2003 e infobox do GP na Wikipédia en nas voltas rápidas
 de 1970–1971), e o qualifying de 1970–2002 foi complementado pela Wikipédia
@@ -18,14 +17,13 @@ calendário importado.\
 ## 1. Objetivo
 
 Construir um dashboard interativo de estatísticas históricas da Fórmula
-1, cobrindo as temporadas de **1970 a 2025** (encerradas) e a temporada
-**2026 em andamento**. O painel deve permitir navegar por temporada,
-Grande Prêmio, piloto e equipe, consultar resultados completos e comparar
-desempenhos.
+1, cobrindo as temporadas de **1970 a 2026** (todas encerradas). O painel
+deve permitir navegar por temporada, Grande Prêmio, piloto e equipe,
+consultar resultados completos e comparar desempenhos.
 
-A temporada 2026 entra em modo parcial: apenas as etapas já concluídas são
-importadas e a classificação exibida é a posição atual. Títulos só são
-exibidos quando matematicamente garantidos ou depois do encerramento.
+A base tem 57 temporadas e **988 GPs**. A temporada 2026 foi encerrada em
+07/12/2026, com 23 GPs e 6 sprints; Antonelli (pilotos) e Mercedes
+(construtores) são os campeões.
 
 ## 2. Escopo inicial
 
@@ -33,6 +31,26 @@ exibidos quando matematicamente garantidos ou depois do encerramento.
 
   Temporada         GPs
   ----------- ---------
+  1970               13
+  1971               11
+  1972               12
+  1973               15
+  1974               15
+  1975               14
+  1976               16
+  1977               17
+  1978               16
+  1979               15
+  1980               14
+  1981               15
+  1982               16
+  1983               15
+  1984               16
+  1985               16
+  1986               16
+  1987               16
+  1988               16
+  1989               16
   1990               16
   1991               16
   1992               16
@@ -69,19 +87,19 @@ exibidos quando matematicamente garantidos ou depois do encerramento.
   2023               22
   2024               24
   2025               24
-  **Subtotal encerrado** **665**
-  2026               23 (20 concluídos)
-  **Total do calendário** **688**
+  **Subtotal encerrado** **965**
+  2026               23 (23 concluídos)
+  **Total do calendário** **988**
 
 A contagem acima refere-se às corridas principais do calendário.
 Corridas Sprint devem ser tratadas separadamente, sem serem confundidas
 com os GPs principais.
 
-Em 2026, entram apenas as etapas que já têm resultado na fonte. As etapas
-futuras não são preenchidas por suposição. O título de pilotos de Antonelli
-e o de construtores da Mercedes já estão matematicamente garantidos; eles
-aparecem como "matemáticos" e a temporada continua em andamento até a
-última etapa.
+A temporada 2026 está encerrada: 23 GPs e 6 sprints, com Antonelli campeão
+de pilotos (442 pontos) e Mercedes campeã de construtores (736 pontos).
+Para futuras temporadas em andamento, entram apenas as etapas que já têm
+resultado na fonte; etapas futuras não são preenchidas por suposição e
+títulos só aparecem quando matematicamente garantidos.
 
 ### Por Grande Prêmio
 
@@ -152,8 +170,7 @@ https://www.formula1.com/ - https://www.fia.com/
 ### Regras importantes
 
 1.  Não afirmar que a base está completa antes de importar e conferir os
-    resultados de GP de cada temporada (965 GPs encerrados de 1970 a 2025,
-    mais as etapas concluídas de 2026).
+    resultados de GP de cada temporada (988 GPs encerrados de 1970 a 2026).
 2.  Preservar os registros completos, não somente o Top 10.
 3.  Não confundir pole position com primeiro colocado no grid efetivo.
 4.  Não presumir que volta mais rápida sempre gera ponto: a regra de
@@ -258,7 +275,7 @@ com sucesso e a checagem de qualidade seja concluída.
 
 1.  Consultar a documentação atual da API.
 2.  Implementar paginação correta para cada endpoint.
-3.  Importar temporadas de 1970 a 2025 e as etapas concluídas de 2026.
+3.  Importar as temporadas de 1970 a 2026 (todas encerradas).
 4.  Salvar os dados localmente (preferencialmente CSV/Parquet ou
     SQLite).
 5.  Permitir atualização sem duplicar registros.
@@ -267,8 +284,8 @@ com sucesso e a checagem de qualidade seja concluída.
 ### Fase C --- Validação
 
 1.  Conferir quantidade de GPs por temporada encerrada conforme
-    `EXPECTED_RACES` em `f1dc/config.py` (1970–2025); em 2026, conferir
-    apenas as etapas concluídas contra o calendário.
+    `EXPECTED_RACES` em `f1dc/config.py` (1970–2026); em temporada em
+    andamento, conferir apenas as etapas concluídas contra o calendário.
 2.  Conferir se cada GP possui resultados e classificação quando
     aplicável.
 3.  Validar campeões e standings oficiais (nas temporadas encerradas).
@@ -286,15 +303,16 @@ com sucesso e a checagem de qualidade seja concluída.
 6.  Adicionar exportação CSV.
 7.  Melhorar visual, responsividade e navegação.
 
-### Fase E --- Temporada 2026
+### Fase E --- Temporada 2026 (concluída)
 
-Enquanto a temporada estiver em andamento, importar somente as etapas já
-concluídas, exibir a classificação atual e manter `2026` em
-`IN_PROGRESS_SEASONS`. Títulos já garantidos matematicamente ficam em
-`CLINCHED_CHAMPIONS` e são conferidos pela validação. Depois do
-encerramento, remover `2026` dos dois conjuntos, reimportar, validar os
-campeões e só então tratá-la como temporada encerrada, sem alterar
-indevidamente os históricos anteriores.
+A temporada 2026 foi encerrada em 07/12/2026 com 23 GPs e 6 sprints.
+`2026` saiu de `IN_PROGRESS_SEASONS` e de `CLINCHED_CHAMPIONS` e entrou em
+`EXPECTED_RACES`, `EXPECTED_SPRINTS` e `EXPECTED_CHAMPIONS`; a base foi
+reimportada e validada (19/19), sem alterar os históricos anteriores. Para
+futuras temporadas em andamento, o fluxo continua: importar somente as
+etapas concluídas, exibir a classificação atual, manter o ano em
+`IN_PROGRESS_SEASONS`, registrar títulos matemáticos em `CLINCHED_CHAMPIONS`
+e, no encerramento, rodar `scripts/finalize_season.py`.
 
 ## 8. Como outra IA deve continuar
 
@@ -312,7 +330,7 @@ inventar estatísticas nem preencher dados ausentes por suposição.
 ## 9. Definição de pronto da primeira versão
 
 A primeira versão histórica será considerada pronta quando: - as cinquenta e
-seis temporadas encerradas (1970–2025) estiverem carregadas; - os 965 GPs
+sete temporadas encerradas (1970–2026) estiverem carregadas; - os 988 GPs
 encerrados estiverem identificados; - cada GP tiver resultado completo
 de corrida e pole identificada (classificação completa na fonte primária
 ou complementada com proveniência); - pole, vencedor, pódio, Top 10 e volta
@@ -321,12 +339,11 @@ oficiais forem conferidos; - filtros por temporada e GP funcionarem; - os
 dados puderem ser atualizados sem duplicação; - limitações e ausências
 estiverem identificadas claramente.
 
-Para 2026 (em andamento), a versão é considerada correta quando: - apenas
-etapas concluídas estiverem no banco; - a classificação atual for exibida
-sem ser tratada como final; - títulos só forem atribuídos quando
-matematicamente garantidos (Antonelli e Mercedes) ou após o encerramento;
-- a validação aprovar a base sem exigir campeão final nem total fixo de
-GPs.
+Para 2026 (encerrada), a versão é considerada correta quando: - as 23
+etapas e as 6 sprints estiverem no banco; - a classificação final for
+exibida como tal; - os campeões Antonelli (442 pontos) e Mercedes (736
+pontos) forem conferidos contra o standings oficial; - a validação aprovar
+a base exigindo o total fixo de GPs e os campeões da temporada.
 
 ------------------------------------------------------------------------
 

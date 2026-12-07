@@ -1,11 +1,32 @@
-from pathlib import Path
-
 from scripts import finalize_season as fs
 
 
-CONFIG_SOURCE = (
-    Path(__file__).resolve().parents[1] / "f1dc" / "config.py"
-).read_text(encoding="utf-8")
+# Trecho representativo de `f1dc/config.py` antes do encerramento. Usar um
+# fixture (em vez do config já finalizado) mantém o teste independente do
+# estado atual da temporada.
+CONFIG_SOURCE = """\
+IN_PROGRESS_SEASONS = {2026}
+IN_PROGRESS_CALENDAR_RACES = {2026: 23}
+IN_PROGRESS_CALENDAR_SPRINTS = {2026: 6}
+CLINCHED_CHAMPIONS = {
+    2026: {"driver": "antonelli", "constructor": "mercedes"},
+}
+
+EXPECTED_RACES = {
+    2025: 24,
+}
+EXPECTED_SPRINTS = {
+    2025: 6,
+}
+
+# Conferência externa dos campeões (fontes oficiais).
+EXPECTED_CHAMPIONS = {
+    2025: ("norris", "mclaren"),
+}
+
+# Ajustes oficiais de pontos de construtores
+CONSTRUCTOR_POINT_ADJUSTMENTS = {}
+"""
 
 
 class FakeClient:

@@ -90,21 +90,20 @@ def test_aba_ranking_troca_metrica():
 @pytest.mark.skipif(
     not _has_season(2026), reason="temporada 2026 ainda não importada"
 )
-def test_app_temporada_2026_em_andamento():
+def test_app_temporada_2026_encerrada():
     app = AppTest.from_file(
         str(Path(config.PROJECT_ROOT) / "app.py"), default_timeout=180
     ).run()
     app.sidebar.selectbox[0].select(2026).run()
     assert not app.exception, [str(e) for e in app.exception]
-    assert any(
+    assert not any(
         "Temporada em andamento" in str(c.value) for c in app.caption
     ), [str(c.value) for c in app.caption]
-    assert any(
-        "garantido matematicamente" in str(c.value) for c in app.caption
-    ), [str(c.value) for c in app.caption]
-    assert any(
-        "Campeão de pilotos (matemático)" in str(m.label) for m in app.metric
-    ), [str(m.label) for m in app.metric]
+    driver_metric = next(m for m in app.metric if m.label == "Campeão de pilotos")
+    team_metric = next(m for m in app.metric if m.label == "Campeão de construtores")
+    assert driver_metric.value != "—"
+    assert team_metric.value == "Mercedes"
+    assert int(next(m.value for m in app.metric if m.label == "Grandes Prêmios")) == 23
 
 
 @pytest.mark.skipif(

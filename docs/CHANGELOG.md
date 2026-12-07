@@ -1445,6 +1445,48 @@ validação da base.
 
 ------------------------------------------------------------------------
 
+## 2026-12-07 --- Encerramento da temporada 2026
+
+-   **Decisão:** encerrar e publicar a temporada 2026 depois que a Jolpica
+    passou a trazer o resultado da R23 (Abu Dhabi) e os standings finais, e
+    que a FIA publicou a classificação final. A classificação corrigida
+    prevaleceu: a penalidade de 5s deixou Norris em 5º, Russell em 4º e a Red
+    Bull em 3º nos construtores por 1 ponto sobre a McLaren. A McLaren retirou
+    a notificação de intenção de recurso; eventual pedido de revisão exigiria
+    nova importação e validação.
+-   **Arquivos alterados:** `f1dc/config.py`, `data/f1.db`,
+    `data/validation_report.json`, `exports/f1_data_center_1970_2026.zip`,
+    `app.py`, `README.md`, `docs/PROJETO_F1.md`, `docs/CHANGELOG.md`,
+    `tests/test_app_smoke.py` e `tests/test_finalize_season.py`.
+-   **O que foi implementado:**
+    -   R23 importada por `scripts/update_season.py --round 23`: 23 GPs, 506
+        resultados, 501 linhas de classificação e 132 linhas de sprint (6
+        etapas com sprint);
+    -   `scripts/finalize_season.py` conferiu na fonte as 23 etapas, as 6
+        sprints, o resultado da R23, os standings finais e os campeões
+        Antonelli/Mercedes; removeu 2026 de `IN_PROGRESS_SEASONS` e de
+        `CLINCHED_CHAMPIONS` e a incluiu em `EXPECTED_RACES`,
+        `EXPECTED_SPRINTS` e `EXPECTED_CHAMPIONS`;
+    -   reimportação e validação da base inteira, com `wal_checkpoint(TRUNCATE)`
+        e publicação dos commits `389aecf` (importação) e `9e2e541`
+        (encerramento);
+    -   ZIP da base completa regenerado com 988 GPs, 22.384 resultados e 612
+        linhas de sprint (3.220.800 bytes);
+    -   textos de README, `docs/PROJETO_F1.md`, `app.py` e exportação
+        atualizados para a cobertura 1970–2026 (57 temporadas, 988 GPs) e para
+        a temporada 2026 encerrada.
+-   **Testes realizados:** validação da base `APROVADO` (19/19 checagens),
+    `pytest -q` com **79 passed** e `py_compile`; `wal_checkpoint(TRUNCATE)`
+    com `(0, 0, 0)`.
+-   **Problemas conhecidos:** nenhum bloqueio. Um eventual "Right of Review"
+    da McLaren sobre a penalidade de Norris exigiria reimportar 2026 e
+    revalidar a base.
+-   **Próxima ação:** confirmar o redeploy no Streamlit Cloud, desativar as
+    tarefas `Atualiza2026-R23-AbuDhabi` e `Fecha2026` e manter a rotina de
+    atualização para a temporada 2027.
+
+------------------------------------------------------------------------
+
 ## Modelo para próximas atualizações
 
 ### AAAA-MM-DD --- Título da alteração

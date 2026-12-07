@@ -14,25 +14,23 @@ pela **Wikipédia** (pt para premiações de 1972 a 2003, en para o qualifying d
 1970 a 2002 e para as voltas rápidas de 1970 e 1971), com URL e data de
 importação. A fonte primária sempre tem prioridade.
 
-A temporada **2026 é importada em modo "em andamento"**: entram apenas as etapas
-já concluídas e a classificação mostrada é a posição atual. Títulos só aparecem
-quando já estão **matematicamente garantidos**; em 2026, Antonelli (pilotos) e
-Mercedes (construtores) já asseguraram o título, mas a temporada continua em
-andamento até a última etapa.
+A base cobre **1970 a 2026** (57 temporadas, 988 GPs). A temporada **2026 está
+encerrada**: 23 GPs e 6 sprints, com Andrea Kimi Antonelli campeão de pilotos
+(442 pontos) e Mercedes campeã de construtores (736 pontos). A classificação
+oficial vem dos endpoints de standings — nunca de soma manual.
 
 ---
 
 ## O que já está pronto
 
-- Importação de **1970 a 2025** (965 GPs encerrados) mais **2026 em andamento**
-  (21 de 23 GPs concluídos até o momento).
+- Importação de **1970 a 2026**: 57 temporadas e **988 GPs encerrados**.
 - Calendário, circuitos, pilotos e equipes.
 - Classificação completa (qualifying) quando disponível na fonte ou
   complementada, e corrida completa (grid, voltas, pontos, status, tempo,
   volta mais rápida).
 - **Sprints separadas** dos GPs principais.
-- Classificação oficial de pilotos e construtores (final nas temporadas
-  encerradas; atual em 2026), com pontos, vitórias, **pódios** e **poles**.
+- Classificação oficial de pilotos e construtores (final em todas as
+  temporadas, 2026 inclusive), com pontos, vitórias, **pódios** e **poles**.
 - **Poles e voltas rápidas ausentes na fonte primária (1970–2003)**
   complementadas com proveniência: 1972–2003 pela Wikipédia (pt) e 1970–1971
   pelo infobox do GP na Wikipédia (en). As poles de 1970–1971 vêm do P1 do
@@ -119,7 +117,7 @@ python -m venv .venv
 O navegador abre em `http://localhost:8501`.
 
 > Também é possível atualizar os dados pelo botão **🔄 Atualizar 2026 da API**
-> na barra lateral do painel (ele só reimporta a temporada em andamento).
+> na barra lateral do painel (ele reimporta a temporada mais recente).
 
 ---
 
@@ -132,8 +130,8 @@ O navegador abre em `http://localhost:8501`.
 | Cadastrar pilotos/equipes exclusivos da Wikipédia | `.\.venv\Scripts\python scripts\seed_wiki_entities.py` |
 | Complementar poles/voltas rápidas | `.\.venv\Scripts\python -m f1dc.wikipedia --seasons 1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003` |
 | Completar o qualifying de 1970 a 2002 | `.\.venv\Scripts\python -m f1dc.wikipedia_qualifying --seasons 1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1990,1991,1992,1993,1994,1996,1997,1998,1999,2000,2001,2002` |
-| Atualizar depois de um GP | `.\.venv\Scripts\python -m f1dc.ingest --seasons 2026` |
-| Atualizar + validar + publicar | `.\.venv\Scripts\python scripts\update_season.py --round 21` |
+| Reimportar uma temporada | `.\.venv\Scripts\python -m f1dc.ingest --seasons 2026` |
+| Atualizar + validar + publicar (temporada em andamento) | `.\.venv\Scripts\python scripts\update_season.py --round <etapa>` |
 | Validar a base | `.\.venv\Scripts\python -m f1dc.validate` |
 | Rodar os testes | `.\.venv\Scripts\python -m pytest -q` |
 | Abrir o painel | `.\.venv\Scripts\streamlit run app.py` |
@@ -141,28 +139,35 @@ O navegador abre em `http://localhost:8501`.
 O relatório de validação fica em `data/validation_report.json` e também aparece
 na aba **Qualidade dos dados** do painel.
 
-### Temporada em andamento (2026)
+### Temporada 2026 (encerrada)
 
-Enquanto a temporada não termina, o projeto usa `IN_PROGRESS_SEASONS = {2026}`
-em `f1dc/config.py`:
+A temporada 2026 foi encerrada em **07/12/2026**. O banco tem **23 GPs** e
+**6 sprints**, e a classificação final veio dos endpoints de standings da
+Jolpica:
 
-- só entram no banco as etapas que já têm resultado na fonte;
-- a classificação exibida é a **posição atual**, não a final;
-- o líder atual não é contado como campeão nem como título no ranking, exceto
-  quando o título já está **matematicamente garantido**;
-- em 2026, `CLINCHED_CHAMPIONS` registra Antonelli e Mercedes como campeões
-  matemáticos; a validação confere a vantagem contra o máximo de pontos ainda
-  disponível;
-- a validação não exige campeão final nem o total fixo de GPs.
+- campeão de pilotos: **Andrea Kimi Antonelli** (Mercedes), 442 pontos;
+- campeão de construtores: **Mercedes**, 736 pontos;
+- R23 (Abu Dhabi): vitória de **Max Verstappen** (Red Bull), com Piastri em
+  2º e Antonelli em 3º;
+- a penalidade de 5s de **Lando Norris** (McLaren) o deixou em 5º na etapa;
+  com isso, a **Red Bull** ficou com o 3º lugar dos construtores (485 a 484
+  contra a McLaren);
+- a McLaren retirou a notificação de intenção de recurso e a classificação
+  final da FIA mantém Norris em 5º. Se houver uma decisão posterior em
+  contrário (pedido de revisão), reimporte 2026 e valide novamente.
 
-Quando a temporada terminar, remova `2026` de `IN_PROGRESS_SEASONS` **e** de
-`CLINCHED_CHAMPIONS`, rode a importação e a validação novamente. O painel
-passará a tratá-la como temporada encerrada, com campeão oficial.
+No `f1dc/config.py`, `IN_PROGRESS_SEASONS`, `IN_PROGRESS_CALENDAR_RACES`,
+`IN_PROGRESS_CALENDAR_SPRINTS` e `CLINCHED_CHAMPIONS` estão vazios, e 2026
+entrou em `EXPECTED_RACES`, `EXPECTED_SPRINTS` e `EXPECTED_CHAMPIONS`.
 
-### Rotina depois de cada GP (fim de semana de corrida)
+Para uma futura temporada em andamento, adicione o ano a `IN_PROGRESS_SEASONS`
+e aos calendários previstos, use `CLINCHED_CHAMPIONS` para títulos matemáticos
+e, ao encerrar, rode `scripts/finalize_season.py`.
 
-Sempre que uma etapa terminar, rode os dois comandos abaixo na pasta do
-projeto:
+### Reimportação e validação de uma temporada
+
+Para reimportar uma temporada (por exemplo, depois de uma correção na fonte),
+rode os dois comandos abaixo na pasta do projeto:
 
 ```powershell
 .\.venv\Scripts\python -m f1dc.ingest --seasons 2026
@@ -177,7 +182,7 @@ O que acontece:
   `sem resultado na fonte; etapa ainda não realizada, ignorada` — não geram
   erro;
 - a validação mostra quantos GPs da temporada já estão concluídos
-  (por exemplo, `2026: 21 de 23 GPs concluídos`);
+  (por exemplo, `2026: 23 de 23 GPs concluídos`);
 - **reinicie o painel** depois da importação: os dados são lidos do SQLite e o
   cache do Streamlit não expira sozinho.
 
@@ -196,84 +201,41 @@ Copy-Item data\f1.db $env:TEMP\f1_teste.db
 > Para 2026 isso não se aplica, porque não há dados complementares da Wikipédia
 > nessa temporada.
 
-### Atualização automática das etapas restantes de 2026
+### Automação da temporada 2026 (concluída)
 
-As três etapas finais já estão agendadas no **Agendador de Tarefas do Windows**
-(pasta `F1DataCenter`), com o script `scripts/update_season.py`:
+As tarefas `Atualiza2026-R21-LasVegas`, `Atualiza2026-R22-Qatar`,
+`Atualiza2026-R23-AbuDhabi` e `Fecha2026` cumpriram o calendário de 2026 e
+foram desativadas após o encerramento. O histórico fica em
+`logs/update_season.log` e `logs/finalize_season.log`.
 
-| Tarefa | GP | Disparo |
-|---|---|---|
-| `Atualiza2026-R21-LasVegas` | R21 — Las Vegas | 23/11/2026 09:00 |
-| `Atualiza2026-R22-Qatar` | R22 — Qatar | 29/11/2026 16:00 |
-| `Atualiza2026-R23-AbuDhabi` | R23 — Abu Dhabi | 06/12/2026 13:00 |
+O script `scripts/update_season.py` continua disponível para futuras
+temporadas em andamento: ele espera o resultado na Jolpica, reimporta a
+temporada, valida, faz `wal_checkpoint(TRUNCATE)`, commita e publica. É
+idempotente: se nada mudou, encerra sem criar commit.
 
-Cada tarefa:
+### Encerramento oficial de 2026 (concluído)
 
-1. espera o resultado do GP aparecer na Jolpica (consulta a cada 15 minutos,
-   até 6 horas) — não assume horário fixo de término;
-2. recusa seguir em frente se a etapa anterior ainda estiver sem resultado
-   (evita lacuna na base);
-3. reimporta apenas 2026, valida a base inteira e faz
-   `PRAGMA wal_checkpoint(TRUNCATE)`;
-4. commita `data/f1.db` + `data/validation_report.json` e faz `push`, o que
-   dispara o redeploy no Streamlit Cloud;
-5. **não** remove 2026 de `IN_PROGRESS_SEASONS` — o encerramento oficial
-   continua sendo uma decisão manual, conferida com a fonte externa.
+O encerramento foi executado em **07/12/2026 (00:54 UTC)** pelo
+`scripts/finalize_season.py`, depois de `update_season.py --round 23`. O script
+conferiu na Jolpica as 23 etapas, as 6 sprints, o resultado da R23, os
+standings finais e os campeões Antonelli/Mercedes. Em seguida:
 
-O log fica em `logs/update_season.log`. Para acompanhar:
+- atualizou `f1dc/config.py` (removeu 2026 de `IN_PROGRESS_SEASONS` e
+  `CLINCHED_CHAMPIONS` e acrescentou 2026 às expectativas de temporada
+  encerrada);
+- reimportou 2026, validou a base (**19/19**), fez `wal_checkpoint(TRUNCATE)`,
+  commit e push (commits `389aecf` e `9e2e541`);
+- regenerou `exports/f1_data_center_1970_2026.zip` (3.220.800 bytes).
 
-```powershell
-Get-Content logs\update_season.log -Wait -Tail 20
-```
-
-Para ver, pausar ou remover as tarefas:
-
-```powershell
-schtasks /query /tn F1DataCenter
-schtasks /change /tn F1DataCenter\Atualiza2026-R21-LasVegas /disable
-schtasks /delete /tn F1DataCenter\Atualiza2026-R21-LasVegas /f
-```
-
-Se o PC estiver desligado no horário, a tarefa não dispara sozinha (o
-Agendador não tem "executar assim que possível" nesse caso). Nesse dia, rode
-manualmente:
-
-```powershell
-.\.venv\Scripts\python scripts\update_season.py --round 21
-```
-
-(substitua `--round 21` por 22 ou 23 conforme a etapa). O script é idempotente:
-se o resultado já estiver importado e nada mudou, ele encerra sem criar commit.
-
-### Encerramento oficial de 2026
-
-O fechamento da temporada também foi automatizado, com a tarefa
-`Fecha2026` (pasta `F1DataCenter`), disparo em **07/12/2026 13:00** — um dia
-depois de Abu Dhabi. Ela executa `scripts/finalize_season.py`, que **só publica
-quando a Jolpica já traz**:
-
-- as 23 etapas e as 6 sprints do calendário;
-- o resultado da última etapa (R23);
-- os standings finais no R23, com os mesmos campeões já registrados como
-  matemáticos (Antonelli e Mercedes).
-
-Se faltar qualquer um desses itens, ele aborta antes de tocar no banco. Antes
-de alterar arquivos, exige working tree limpa; faz backup de `config.py`, do
-banco e do relatório, reimporta 2026 já como temporada encerrada, valida, faz
-`wal_checkpoint(TRUNCATE)`, commita e faz push. Se alguma etapa falhar antes do
-commit, restaura os originais e não publica nada. Se o push falhar **depois**
-do commit local, ele mantém os arquivos e avisa para não perder trabalho.
-
-Para conferir sem alterar nada:
+Para auditar o fechamento:
 
 ```powershell
 .\.venv\Scripts\python scripts\finalize_season.py --check-only
 Get-Content logs\finalize_season.log -Tail 20
 ```
 
-Se o PC estiver desligado em 07/12, rode o script sem `--check-only`
-manualmente, depois de conferir o log das atualizações de R21–R23. O log fica
-em `logs/finalize_season.log`.
+O `--check-only` agora informa que 2026 não está mais em andamento; o script
+só volta a agir quando uma nova temporada for marcada em `IN_PROGRESS_SEASONS`.
 
 ### Nome oficial de Barcelona em 2026
 
@@ -388,9 +350,9 @@ f1-data-center/
   creditava o melhor carro de cada equipe em cada GP, com descarte dos piores
   resultados. Os pontos brutos continuam nos resultados; a validação aplica o
   ajuste oficial de reconciliação sem alterar dado importado.
-- Em 2026 (temporada em andamento), o painel mostra apenas as etapas já
-  concluídas e a posição atual. Títulos só aparecem quando matematicamente
-  garantidos (Antonelli e Mercedes) ou depois do encerramento.
+- A temporada 2026 está encerrada: o painel mostra as 23 etapas e a
+  classificação final, com Antonelli (442 pontos) e Mercedes (736 pontos)
+  como campeões.
 - Temporadas futuras ou etapas ainda não realizadas não são preenchidas por
   suposição.
 

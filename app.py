@@ -1,4 +1,4 @@
-"""F1 Data Center - dashboard histórico (1970-2026, com 2026 em andamento).
+"""F1 Data Center - dashboard histórico (1970-2026).
 
 Execute com:
     streamlit run app.py
@@ -98,7 +98,7 @@ def get_export_zip(signature: float) -> bytes:
 
 
 def live_seasons() -> list[int]:
-    """Temporadas que ainda podem receber etapas novas."""
+    """Temporadas em andamento ou, se não houver, a mais recente."""
     return sorted(config.IN_PROGRESS_SEASONS) or [max(config.SEASONS)]
 
 
@@ -275,7 +275,7 @@ if not DB_PATH.exists():
     st.info(
         "A base local ainda não foi criada. A importação baixa calendário, "
         f"resultados, classificações e sprints de {PERIOD_LABEL} "
-        f"(temporadas encerradas e etapas já realizadas de 2026). Leva alguns minutos."
+        f"(todas as temporadas encerradas). Leva alguns minutos."
     )
     st.code("python -m f1dc.ingest", language="powershell")
     if st.button("Importar dados agora", type="primary"):
@@ -355,8 +355,8 @@ with st.sidebar:
     if st.button(f"🔄 Atualizar {live_label} da API", width="stretch"):
         run_import(live)
     st.caption(
-        f"Reimporta só a temporada em andamento ({live_label}), sem duplicar "
-        "registros. O histórico anterior não é alterado."
+        f"Reimporta a temporada em andamento ou a mais recente ({live_label}), "
+        "sem duplicar registros. O histórico anterior não é alterado."
     )
 
 # --------------------------------------------------------------------------
