@@ -67,13 +67,13 @@ SEASONS = (
 # Temporadas importadas em modo "em andamento": entram apenas as etapas que já
 # têm resultado na fonte, e a validação não exige campeão final. Ao encerrar a
 # temporada, basta remover o ano deste conjunto e reimportar.
-IN_PROGRESS_SEASONS = {2026}
+IN_PROGRESS_SEASONS = set()
 
 # Calendário previsto das temporadas em andamento. Usado apenas para exibição
 # ("X de Y GPs concluídos") e para a validação conferir que nenhuma etapa já
 # realizada ficou de fora. Não é usado para preencher resultados.
-IN_PROGRESS_CALENDAR_RACES = {2026: 23}
-IN_PROGRESS_CALENDAR_SPRINTS = {2026: 6}
+IN_PROGRESS_CALENDAR_RACES = {}
+IN_PROGRESS_CALENDAR_SPRINTS = {}
 
 # Títulos já garantidos matematicamente em temporadas em andamento. A conta é
 # conferida pela validação: a vantagem sobre o 2º colocado precisa ser maior
@@ -82,9 +82,7 @@ IN_PROGRESS_CALENDAR_SPRINTS = {2026: 6}
 # "matemático" e conta no ranking, mas a temporada continua em andamento até
 # o encerramento oficial. Usado apenas para exibição/validação, nunca para
 # preencher resultados.
-CLINCHED_CHAMPIONS = {
-    2026: {"driver": "antonelli", "constructor": "mercedes"},
-}
+CLINCHED_CHAMPIONS = {}
 
 # Divergências de nome entre a fonte primária (Jolpica) e a fonte oficial.
 # O banco mantém o nome bruto da primária; estes aliases são aplicados apenas
@@ -189,6 +187,7 @@ EXPECTED_RACES = {
     2023: 22,
     2024: 24,
     2025: 24,
+    2026: 23,
 }
 EXPECTED_SPRINTS = {
     1970: 0,
@@ -232,6 +231,7 @@ EXPECTED_SPRINTS = {
     2023: 6,
     2024: 6,
     2025: 6,
+    2026: 6,
 }
 
 # Conferência externa dos campeões (fontes oficiais).
@@ -293,6 +293,7 @@ EXPECTED_CHAMPIONS = {
     2023: ("max_verstappen", "red_bull"),
     2024: ("max_verstappen", "mclaren"),
     2025: ("norris", "mclaren"),
+    2026: ("antonelli", "mercedes"),
 }
 
 # Ajustes oficiais de pontos de construtores que não aparecem nos resultados
