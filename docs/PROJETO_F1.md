@@ -1,14 +1,14 @@
 # F1 DATA CENTER --- Documento central do projeto
 
-**Versão:** 2.5\
-**Status:** base 1970–2026 importada e validada; temporada 2026 encerrada
+**Versão:** 2.6\
+**Status:** base 1965–2026 importada e validada; temporada 2026 encerrada
 (23 GPs e 6 sprints; campeões Antonelli e Mercedes). As poles e voltas rápidas de
-1970–2003, ausentes na fonte primária, foram complementadas com proveniência
+1965–2003, ausentes na fonte primária, foram complementadas com proveniência
 (Wikipédia pt em 1972–2003 e infobox do GP na Wikipédia en nas voltas rápidas
-de 1970–1971), e o qualifying de 1970–2002 foi complementado pela Wikipédia
+de 1965–1971), e o qualifying de 1965–2002 foi complementado pela Wikipédia
 (en), sempre com fonte e data registradas. A fonte primária mantém prioridade.
 O painel também mostra os **maiores vencedores por século** — século XX
-(1970–1999, com aviso de recorte incompleto) e século XXI (2000–2026) —, com o
+(1965–1999, com aviso de recorte incompleto) e século XXI (2000–2026) —, com o
 circuito onde cada piloto mais venceu (empates explícitos), as vitórias por
 circuito e os **circuitos fora do calendário atual**, calculados a partir do
 calendário importado.\
@@ -17,11 +17,11 @@ calendário importado.\
 ## 1. Objetivo
 
 Construir um dashboard interativo de estatísticas históricas da Fórmula
-1, cobrindo as temporadas de **1970 a 2026** (todas encerradas). O painel
+1, cobrindo as temporadas de **1965 a 2026** (todas encerradas). O painel
 deve permitir navegar por temporada, Grande Prêmio, piloto e equipe,
 consultar resultados completos e comparar desempenhos.
 
-A base tem 57 temporadas e **988 GPs**. A temporada 2026 foi encerrada em
+A base tem 62 temporadas e **1.041 GPs**. A temporada 2026 foi encerrada em
 07/12/2026, com 23 GPs e 6 sprints; Antonelli (pilotos) e Mercedes
 (construtores) são os campeões.
 
@@ -31,6 +31,11 @@ A base tem 57 temporadas e **988 GPs**. A temporada 2026 foi encerrada em
 
   Temporada         GPs
   ----------- ---------
+  1965               10
+  1966                9
+  1967               11
+  1968               12
+  1969               11
   1970               13
   1971               11
   1972               12
@@ -87,9 +92,9 @@ A base tem 57 temporadas e **988 GPs**. A temporada 2026 foi encerrada em
   2023               22
   2024               24
   2025               24
-  **Subtotal encerrado** **965**
+  **Subtotal encerrado** **1.018**
   2026               23 (23 concluídos)
-  **Total do calendário** **988**
+  **Total do calendário** **1.041**
 
 A contagem acima refere-se às corridas principais do calendário.
 Corridas Sprint devem ser tratadas separadamente, sem serem confundidas
@@ -170,7 +175,7 @@ https://www.formula1.com/ - https://www.fia.com/
 ### Regras importantes
 
 1.  Não afirmar que a base está completa antes de importar e conferir os
-    resultados de GP de cada temporada (988 GPs encerrados de 1970 a 2026).
+    resultados de GP de cada temporada (1.041 GPs encerrados de 1965 a 2026).
 2.  Preservar os registros completos, não somente o Top 10.
 3.  Não confundir pole position com primeiro colocado no grid efetivo.
 4.  Não presumir que volta mais rápida sempre gera ponto: a regra de
@@ -200,8 +205,8 @@ https://www.formula1.com/ - https://www.fia.com/
 14. Quando a fonte primária não trouxer pole, volta mais rápida ou a
     classificação completa, a lacuna pode ser complementada por fonte
     alternativa confiável (Wikipédia em português para premiações de 1972 a
-    2003, em inglês para o qualifying de 1970 a 2002 e para as voltas rápidas
-    de 1970 e 1971), guardando URL e data. A fonte primária sempre tem
+    2003, em inglês para o qualifying de 1965 a 2002 e para as voltas rápidas
+    de 1965 a 1971), guardando URL e data. A fonte primária sempre tem
     prioridade e nenhum dado é preenchido por suposição.
 
 ## 4. Modelo de dados sugerido
@@ -216,7 +221,7 @@ Separar entidades em tabelas ou arquivos normalizados:
 -   `drivers`: identificador, nome, código, número, nacionalidade.
 -   `constructors`: identificador, nome, nacionalidade.
 -   `qualifying_results`: temporada, rodada, piloto, equipe, posição,
-    Q1, Q2, Q3 (em 1970–2002, o tempo da sessão única fica em Q1 e Q2/Q3
+    Q1, Q2, Q3 (em 1965–2002, o tempo da sessão única fica em Q1 e Q2/Q3
     ficam nulos), URL e data da fonte.
 -   `race_results`: temporada, rodada, piloto, equipe, posição, posição
     textual, grid, voltas, pontos, status, tempo.
@@ -275,7 +280,7 @@ com sucesso e a checagem de qualidade seja concluída.
 
 1.  Consultar a documentação atual da API.
 2.  Implementar paginação correta para cada endpoint.
-3.  Importar as temporadas de 1970 a 2026 (todas encerradas).
+3.  Importar as temporadas de 1965 a 2026 (todas encerradas).
 4.  Salvar os dados localmente (preferencialmente CSV/Parquet ou
     SQLite).
 5.  Permitir atualização sem duplicar registros.
@@ -284,7 +289,7 @@ com sucesso e a checagem de qualidade seja concluída.
 ### Fase C --- Validação
 
 1.  Conferir quantidade de GPs por temporada encerrada conforme
-    `EXPECTED_RACES` em `f1dc/config.py` (1970–2026); em temporada em
+    `EXPECTED_RACES` em `f1dc/config.py` (1965–2026); em temporada em
     andamento, conferir apenas as etapas concluídas contra o calendário.
 2.  Conferir se cada GP possui resultados e classificação quando
     aplicável.
@@ -329,8 +334,8 @@ inventar estatísticas nem preencher dados ausentes por suposição.
 
 ## 9. Definição de pronto da primeira versão
 
-A primeira versão histórica será considerada pronta quando: - as cinquenta e
-sete temporadas encerradas (1970–2026) estiverem carregadas; - os 988 GPs
+A primeira versão histórica será considerada pronta quando: - as sessenta e
+duas temporadas encerradas (1965–2026) estiverem carregadas; - os 1.041 GPs
 encerrados estiverem identificados; - cada GP tiver resultado completo
 de corrida e pole identificada (classificação completa na fonte primária
 ou complementada com proveniência); - pole, vencedor, pódio, Top 10 e volta

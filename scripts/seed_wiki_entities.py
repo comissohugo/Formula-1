@@ -189,6 +189,96 @@ DRIVERS = [
         "nationality": "Italian",
         "url": "https://en.wikipedia.org/wiki/Carlo_Facetti",
     },
+    # 1965-1969: pilotos presentes só na classificação (qualifying) da Wikipédia
+    # (en), sem linha de resultado na fonte primária. Apenas cadastro mínimo.
+    {
+        "driver_id": "blokdyk",
+        "given_name": "Trevor",
+        "family_name": "Blokdyk",
+        "full_name": "Trevor Blokdyk",
+        "nationality": "South African",
+        "url": "https://en.wikipedia.org/wiki/Trevor_Blokdyk",
+    },
+    {
+        "driver_id": "rollinson",
+        "given_name": "Alan",
+        "family_name": "Rollinson",
+        "full_name": "Alan Rollinson",
+        "nationality": "British",
+        "url": "https://en.wikipedia.org/wiki/Alan_Rollinson",
+    },
+    {
+        "driver_id": "phil_hill",
+        "given_name": "Phil",
+        "family_name": "Hill",
+        "full_name": "Phil Hill",
+        "nationality": "American",
+        "url": "https://en.wikipedia.org/wiki/Phil_Hill",
+    },
+    {
+        "driver_id": "hans_herrmann",
+        "given_name": "Hans",
+        "family_name": "Herrmann",
+        "full_name": "Hans Herrmann",
+        "nationality": "German",
+        "url": "https://en.wikipedia.org/wiki/Hans_Herrmann",
+    },
+    {
+        "driver_id": "lederle",
+        "given_name": "Neville",
+        "family_name": "Lederle",
+        "full_name": "Neville Lederle",
+        "nationality": "South African",
+        "url": "https://en.wikipedia.org/wiki/Neville_Lederle",
+    },
+    {
+        "driver_id": "westbury",
+        "given_name": "Peter",
+        "family_name": "Westbury",
+        "full_name": "Peter Westbury",
+        "nationality": "British",
+        "url": "https://en.wikipedia.org/wiki/Peter_Westbury",
+    },
+    {
+        "driver_id": "niemann",
+        "given_name": "Brausch",
+        "family_name": "Niemann",
+        "full_name": "Brausch Niemann",
+        "nationality": "South African",
+        "url": "https://en.wikipedia.org/wiki/Brausch_Niemann",
+    },
+    {
+        "driver_id": "pieterse",
+        "given_name": "Ernie",
+        "family_name": "Pieterse",
+        "full_name": "Ernie Pieterse",
+        "nationality": "South African",
+        "url": "https://en.wikipedia.org/wiki/Ernie_Pieterse",
+    },
+    {
+        "driver_id": "serrurier",
+        "given_name": "Doug",
+        "family_name": "Serrurier",
+        "full_name": "Doug Serrurier",
+        "nationality": "South African",
+        "url": "https://en.wikipedia.org/wiki/Doug_Serrurier",
+    },
+    {
+        "driver_id": "perrot",
+        "given_name": "Xavier",
+        "family_name": "Perrot",
+        "full_name": "Xavier Perrot",
+        "nationality": "Swiss",
+        "url": "https://en.wikipedia.org/wiki/Xavier_Perrot",
+    },
+    {
+        "driver_id": "ernesto_brambilla",
+        "given_name": "Ernesto",
+        "family_name": "Brambilla",
+        "full_name": "Ernesto Brambilla",
+        "nationality": "Italian",
+        "url": "https://en.wikipedia.org/wiki/Ernesto_Brambilla",
+    },
 ]
 
 CONSTRUCTORS = [
@@ -204,6 +294,22 @@ CONSTRUCTORS = [
         "name": "Apollon",
         "nationality": "Swiss",
         "url": "https://en.wikipedia.org/wiki/Apollon_(Formula_One)",
+    },
+    {
+        # 1965: chassi Cooper com motor Ford, usado por quem só tentou a
+        # classificação. O cadastro da fonte primária não tem esse combo.
+        "constructor_id": "cooper-ford",
+        "name": "Cooper-Ford",
+        "nationality": "British",
+        "url": "https://en.wikipedia.org/wiki/Cooper_Car_Company",
+    },
+    {
+        # 1969: BMW inscrita no GP da Alemanha (prova mista F1/F2); o piloto
+        # Hubert Hahne largaria em 17º, mas a equipe retirou-se antes da prova.
+        "constructor_id": "bmw",
+        "name": "BMW",
+        "nationality": "German",
+        "url": "https://en.wikipedia.org/wiki/BMW_in_Formula_One",
     },
 ]
 

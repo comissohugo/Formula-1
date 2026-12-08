@@ -5,6 +5,11 @@ from pathlib import Path
 # --- Fonte de dados -------------------------------------------------------
 BASE_URL = "https://api.jolpi.ca/ergast/f1"
 SEASONS = (
+    1965,
+    1966,
+    1967,
+    1968,
+    1969,
     1970,
     1971,
     1972,
@@ -131,6 +136,11 @@ PAGE_SIZE = 100
 
 # --- Expectativas do projeto (documento central, seção 2) -----------------
 EXPECTED_RACES = {
+    1965: 10,
+    1966: 9,
+    1967: 11,
+    1968: 12,
+    1969: 11,
     1970: 13,
     1971: 11,
     1972: 12,
@@ -190,6 +200,11 @@ EXPECTED_RACES = {
     2026: 23,
 }
 EXPECTED_SPRINTS = {
+    1965: 0,
+    1966: 0,
+    1967: 0,
+    1968: 0,
+    1969: 0,
     1970: 0,
     1971: 0,
     1972: 0,
@@ -237,6 +252,11 @@ EXPECTED_SPRINTS = {
 # Conferência externa dos campeões (fontes oficiais).
 # Usada apenas para VALIDAR o que a API entregou, nunca para preencher dado.
 EXPECTED_CHAMPIONS = {
+    1965: ("clark", "lotus-climax"),
+    1966: ("jack_brabham", "brabham-repco"),
+    1967: ("hulme", "brabham-repco"),
+    1968: ("hill", "lotus-ford"),
+    1969: ("stewart", "matra-ford"),
     1970: ("rindt", "team_lotus"),
     1971: ("stewart", "tyrrell"),
     1972: ("emerson_fittipaldi", "team_lotus"),
@@ -304,6 +324,34 @@ EXPECTED_CHAMPIONS = {
 # pontos; apenas a equipe foi penalizada no campeonato.
 CONSTRUCTOR_POINT_ADJUSTMENTS = {
     (2020, "racing_point"): -15.0,
+    # 1965–1969: o campeonato de construtores creditava apenas o melhor carro
+    # de cada equipe em cada GP e, em 1966–1968, descartava os piores
+    # resultados. Os valores abaixo são a diferença contábil entre a soma bruta
+    # dos resultados e o standings oficial da Jolpica — nenhum resultado de
+    # corrida é alterado.
+    (1965, "lotus-climax"): -10.0,
+    (1965, "brm"): -36.0,
+    (1965, "brabham-climax"): -12.0,
+    (1965, "ferrari"): -6.0,
+    (1965, "honda"): -2.0,
+    (1966, "brabham-repco"): -21.0,
+    (1966, "ferrari"): -11.0,
+    (1966, "cooper-maserati"): -19.0,
+    (1966, "brm"): -12.0,
+    (1967, "brabham-repco"): -33.0,
+    (1967, "lotus-ford"): -6.0,
+    (1967, "cooper-maserati"): -3.0,
+    (1967, "ferrari"): -3.0,
+    (1967, "brm"): -4.0,
+    (1968, "lotus-ford"): -13.0,
+    (1968, "mclaren-ford"): -7.0,
+    (1968, "ferrari"): -5.0,
+    (1968, "cooper-brm"): -6.0,
+    (1968, "brabham-repco"): -2.0,
+    (1969, "matra-ford"): -19.0,
+    (1969, "brabham-ford"): -17.0,
+    (1969, "lotus-ford"): -12.0,
+    (1969, "mclaren-ford"): -11.0,
     # 1975–1978: o campeonato de construtores só creditava o melhor carro de
     # cada equipe em cada GP (os pontos dos demais carros seguem registrados nos
     # resultados, mas não contavam para a taça) e aplicava descarte dos piores
@@ -364,9 +412,12 @@ CONSTRUCTOR_POINT_ADJUSTMENTS = {
 }
 
 # Ajustes oficiais de pontos de pilotos. A regra dos melhores resultados
-# (descartes) vigorou de 1975 a 1990: a soma bruta dos GPs difere do standings
-# oficial. Os pontos brutos seguem nos resultados; o ajuste existe apenas para
-# reconciliar a validação com o standings oficial, nunca para alterar dados.
+# (descartes) vigorou de 1965 a 1968 e de 1975 a 1990: a soma bruta dos GPs
+# difere do standings oficial. Os pontos brutos seguem nos resultados; o ajuste
+# existe apenas para reconciliar a validação com o standings oficial, nunca para
+# alterar dados.
+# 1965: Hill 47 brutos / 40 oficiais; Stewart 34 / 33.
+# 1966: Brabham 45 / 42; Rindt 24 / 22.
 # 1977: Lauda 72 brutos / 70 oficiais; Reutemann 42 / 41.
 # 1979: Scheckter 60 / 51, Villeneuve 53 / 47, Jones 43 / 40,
 #       Regazzoni 32 / 29, Depailler 22 / 20 e Reutemann 25 / 20.
@@ -375,6 +426,10 @@ CONSTRUCTOR_POINT_ADJUSTMENTS = {
 # 1990: só os 11 melhores resultados contavam — Prost 73 brutos / 71 oficiais,
 # Piquet 44 brutos / 43 oficiais.
 DRIVER_POINT_ADJUSTMENTS = {
+    (1965, "hill"): -7.0,
+    (1965, "stewart"): -1.0,
+    (1966, "jack_brabham"): -3.0,
+    (1966, "rindt"): -2.0,
     (1977, "lauda"): -2.0,
     (1977, "reutemann"): -1.0,
     (1979, "scheckter"): -9.0,

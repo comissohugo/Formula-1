@@ -1,15 +1,20 @@
 {
-  "generated_at": "2026-12-07T00:54:37+00:00",
+  "generated_at": "2026-12-07T11:57:17+00:00",
   "db_path": "C:\\Users\\Usuario\\Documents\\f1-data-center\\data\\f1.db",
   "ok": true,
   "checks": [
     {
       "id": "seasons",
-      "title": "Temporadas 1970-2026 importadas com a contagem de GPs esperada",
+      "title": "Temporadas 1965-2026 importadas com a contagem de GPs esperada",
       "ok": true,
-      "detail": "57 temporadas, 988 GPs no total (esperado 988). Ausentes: nenhuma. Divergentes: nenhuma. Em andamento: nenhuma.",
+      "detail": "62 temporadas, 1041 GPs no total (esperado 1041). Ausentes: nenhuma. Divergentes: nenhuma. Em andamento: nenhuma.",
       "data": {
         "found": {
+          "1965": 10,
+          "1966": 9,
+          "1967": 11,
+          "1968": 12,
+          "1969": 11,
           "1970": 13,
           "1971": 11,
           "1972": 12,
@@ -68,7 +73,7 @@
           "2025": 24,
           "2026": 23
         },
-        "total_races": 988,
+        "total_races": 1041,
         "in_progress": {}
       }
     },
@@ -90,8 +95,365 @@
       "id": "quali_without_race_result",
       "title": "Classificados que não constam no resultado da corrida (DNS/fonte)",
       "ok": true,
-      "detail": "655 caso(s). A fonte simplesmente não retorna o piloto no resultado; nenhuma posição é inventada.",
+      "detail": "706 caso(s). A fonte simplesmente não retorna o piloto no resultado; nenhuma posição é inventada.",
       "data": [
+        {
+          "season": 1965,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "driver_id": "blokdyk",
+          "full_name": "Trevor Blokdyk"
+        },
+        {
+          "season": 1965,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "driver_id": "lederle",
+          "full_name": "Neville Lederle"
+        },
+        {
+          "season": 1965,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "driver_id": "niemann",
+          "full_name": "Brausch Niemann"
+        },
+        {
+          "season": 1965,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "driver_id": "pieterse",
+          "full_name": "Ernie Pieterse"
+        },
+        {
+          "season": 1965,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "driver_id": "serrurier",
+          "full_name": "Doug Serrurier"
+        },
+        {
+          "season": 1965,
+          "round": 2,
+          "race_name": "Monaco Grand Prix",
+          "driver_id": "rindt",
+          "full_name": "Jochen Rindt"
+        },
+        {
+          "season": 1965,
+          "round": 3,
+          "race_name": "Belgian Grand Prix",
+          "driver_id": "anderson",
+          "full_name": "Bob Anderson"
+        },
+        {
+          "season": 1965,
+          "round": 5,
+          "race_name": "British Grand Prix",
+          "driver_id": "amon",
+          "full_name": "Chris Amon"
+        },
+        {
+          "season": 1965,
+          "round": 5,
+          "race_name": "British Grand Prix",
+          "driver_id": "rollinson",
+          "full_name": "Alan Rollinson"
+        },
+        {
+          "season": 1965,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "anderson",
+          "full_name": "Bob Anderson"
+        },
+        {
+          "season": 1965,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "bussinello",
+          "full_name": "Roberto Bussinello"
+        },
+        {
+          "season": 1965,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "raby",
+          "full_name": "Ian Raby"
+        },
+        {
+          "season": 1966,
+          "round": 2,
+          "race_name": "Belgian Grand Prix",
+          "driver_id": "phil_hill",
+          "full_name": "Phil Hill"
+        },
+        {
+          "season": 1966,
+          "round": 3,
+          "race_name": "French Grand Prix",
+          "driver_id": "clark",
+          "full_name": "Jim Clark"
+        },
+        {
+          "season": 1966,
+          "round": 5,
+          "race_name": "Dutch Grand Prix",
+          "driver_id": "mclaren",
+          "full_name": "Bruce McLaren"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "beltoise",
+          "full_name": "Jean-Pierre Beltoise"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "courage",
+          "full_name": "Piers Courage"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "hahne",
+          "full_name": "Hubert Hahne"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "hans_herrmann",
+          "full_name": "Hans Herrmann"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "ickx",
+          "full_name": "Jacky Ickx"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "jo_schlesser",
+          "full_name": "Jo Schlesser"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "mitter",
+          "full_name": "Gerhard Mitter"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "moser",
+          "full_name": "Silvio Moser"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "piquet_jr",
+          "full_name": "Nelson Piquet Jr."
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "rees",
+          "full_name": "Alan Rees"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "rodriguez",
+          "full_name": "Pedro Rodríguez"
+        },
+        {
+          "season": 1966,
+          "round": 9,
+          "race_name": "Mexican Grand Prix",
+          "driver_id": "spence",
+          "full_name": "Mike Spence"
+        },
+        {
+          "season": 1967,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "mitter",
+          "full_name": "Gerhard Mitter"
+        },
+        {
+          "season": 1967,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "piquet_jr",
+          "full_name": "Nelson Piquet Jr."
+        },
+        {
+          "season": 1967,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "redman",
+          "full_name": "Brian Redman"
+        },
+        {
+          "season": 1967,
+          "round": 8,
+          "race_name": "Canadian Grand Prix",
+          "driver_id": "siffert",
+          "full_name": "Jo Siffert"
+        },
+        {
+          "season": 1968,
+          "round": 6,
+          "race_name": "French Grand Prix",
+          "driver_id": "oliver",
+          "full_name": "Jackie Oliver"
+        },
+        {
+          "season": 1968,
+          "round": 8,
+          "race_name": "German Grand Prix",
+          "driver_id": "moser",
+          "full_name": "Silvio Moser"
+        },
+        {
+          "season": 1968,
+          "round": 8,
+          "race_name": "German Grand Prix",
+          "driver_id": "piquet_jr",
+          "full_name": "Nelson Piquet Jr."
+        },
+        {
+          "season": 1968,
+          "round": 9,
+          "race_name": "Italian Grand Prix",
+          "driver_id": "mario_andretti",
+          "full_name": "Mario Andretti"
+        },
+        {
+          "season": 1968,
+          "round": 9,
+          "race_name": "Italian Grand Prix",
+          "driver_id": "unser",
+          "full_name": "Bobby Unser"
+        },
+        {
+          "season": 1968,
+          "round": 10,
+          "race_name": "Canadian Grand Prix",
+          "driver_id": "pease",
+          "full_name": "Al Pease"
+        },
+        {
+          "season": 1968,
+          "round": 11,
+          "race_name": "United States Grand Prix",
+          "driver_id": "pescarolo",
+          "full_name": "Henri Pescarolo"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "ahrens",
+          "full_name": "Kurt Ahrens"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "attwood",
+          "full_name": "Richard Attwood"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "cevert",
+          "full_name": "François Cevert"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "gavin",
+          "full_name": "Johnny Servoz-Gavin"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "hahne",
+          "full_name": "Hubert Hahne"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "hans_herrmann",
+          "full_name": "Hans Herrmann"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "mitter",
+          "full_name": "Gerhard Mitter"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "perrot",
+          "full_name": "Xavier Perrot"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "pescarolo",
+          "full_name": "Henri Pescarolo"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "quester",
+          "full_name": "Dieter Quester"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "stommelen",
+          "full_name": "Rolf Stommelen"
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "westbury",
+          "full_name": "Peter Westbury"
+        },
+        {
+          "season": 1969,
+          "round": 8,
+          "race_name": "Italian Grand Prix",
+          "driver_id": "ernesto_brambilla",
+          "full_name": "Ernesto Brambilla"
+        },
         {
           "season": 1970,
           "round": 7,
@@ -4683,8 +5045,88 @@
       "id": "race_without_quali",
       "title": "Pilotos no resultado sem linha na classificação (fonte)",
       "ok": true,
-      "detail": "91 caso(s). Ausência real na classificação da fonte, mantida como ausente.",
+      "detail": "101 caso(s). Ausência real na classificação da fonte, mantida como ausente.",
       "data": [
+        {
+          "season": 1965,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "driver_id": "blignaut",
+          "full_name": "Alex Blignaut",
+          "status": "Withdrew"
+        },
+        {
+          "season": 1965,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "driver_id": "clapham",
+          "full_name": "David Clapham",
+          "status": "Withdrew"
+        },
+        {
+          "season": 1965,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "driver_id": "reed",
+          "full_name": "Ray Reed",
+          "status": "Withdrew"
+        },
+        {
+          "season": 1966,
+          "round": 2,
+          "race_name": "Belgian Grand Prix",
+          "driver_id": "arundell",
+          "full_name": "Peter Arundell",
+          "status": "Engine"
+        },
+        {
+          "season": 1966,
+          "round": 2,
+          "race_name": "Belgian Grand Prix",
+          "driver_id": "mclaren",
+          "full_name": "Bruce McLaren",
+          "status": "Withdrew"
+        },
+        {
+          "season": 1966,
+          "round": 2,
+          "race_name": "Belgian Grand Prix",
+          "driver_id": "vic_wilson",
+          "full_name": "Vic Wilson",
+          "status": "Withdrew"
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "driver_id": "ligier",
+          "full_name": "Guy Ligier",
+          "status": "Injury"
+        },
+        {
+          "season": 1967,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "driver_id": "ahrens",
+          "full_name": "Kurt Ahrens",
+          "status": "Radiator"
+        },
+        {
+          "season": 1968,
+          "round": 8,
+          "race_name": "German Grand Prix",
+          "driver_id": "ahrens",
+          "full_name": "Kurt Ahrens",
+          "status": "+1 Lap"
+        },
+        {
+          "season": 1969,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "driver_id": "surtees",
+          "full_name": "John Surtees",
+          "status": "Engine"
+        },
         {
           "season": 1970,
           "round": 2,
@@ -5419,8 +5861,148 @@
       "id": "qualifying_row_counts",
       "title": "Contagem de pilotos na classificação por GP (informativo)",
       "ok": true,
-      "detail": "227 GP(s) com contagem de classificação diferente da contagem de resultado. Pode ser ausência real na fonte.",
+      "detail": "247 GP(s) com contagem de classificação diferente da contagem de resultado. Pode ser ausência real na fonte.",
       "data": [
+        {
+          "season": 1965,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "results": 23,
+          "quali": 25
+        },
+        {
+          "season": 1965,
+          "round": 2,
+          "race_name": "Monaco Grand Prix",
+          "results": 16,
+          "quali": 17
+        },
+        {
+          "season": 1965,
+          "round": 3,
+          "race_name": "Belgian Grand Prix",
+          "results": 19,
+          "quali": 20
+        },
+        {
+          "season": 1965,
+          "round": 5,
+          "race_name": "British Grand Prix",
+          "results": 21,
+          "quali": 23
+        },
+        {
+          "season": 1965,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "results": 19,
+          "quali": 22
+        },
+        {
+          "season": 1966,
+          "round": 2,
+          "race_name": "Belgian Grand Prix",
+          "results": 18,
+          "quali": 16
+        },
+        {
+          "season": 1966,
+          "round": 3,
+          "race_name": "French Grand Prix",
+          "results": 17,
+          "quali": 18
+        },
+        {
+          "season": 1966,
+          "round": 5,
+          "race_name": "Dutch Grand Prix",
+          "results": 17,
+          "quali": 18
+        },
+        {
+          "season": 1966,
+          "round": 6,
+          "race_name": "German Grand Prix",
+          "results": 19,
+          "quali": 29
+        },
+        {
+          "season": 1966,
+          "round": 9,
+          "race_name": "Mexican Grand Prix",
+          "results": 18,
+          "quali": 19
+        },
+        {
+          "season": 1967,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "results": 24,
+          "quali": 26
+        },
+        {
+          "season": 1967,
+          "round": 8,
+          "race_name": "Canadian Grand Prix",
+          "results": 17,
+          "quali": 18
+        },
+        {
+          "season": 1968,
+          "round": 6,
+          "race_name": "French Grand Prix",
+          "results": 17,
+          "quali": 18
+        },
+        {
+          "season": 1968,
+          "round": 8,
+          "race_name": "German Grand Prix",
+          "results": 20,
+          "quali": 21
+        },
+        {
+          "season": 1968,
+          "round": 9,
+          "race_name": "Italian Grand Prix",
+          "results": 20,
+          "quali": 22
+        },
+        {
+          "season": 1968,
+          "round": 10,
+          "race_name": "Canadian Grand Prix",
+          "results": 21,
+          "quali": 22
+        },
+        {
+          "season": 1968,
+          "round": 11,
+          "race_name": "United States Grand Prix",
+          "results": 20,
+          "quali": 21
+        },
+        {
+          "season": 1969,
+          "round": 1,
+          "race_name": "South African Grand Prix",
+          "results": 18,
+          "quali": 17
+        },
+        {
+          "season": 1969,
+          "round": 7,
+          "race_name": "German Grand Prix",
+          "results": 14,
+          "quali": 26
+        },
+        {
+          "season": 1969,
+          "round": 8,
+          "race_name": "Italian Grand Prix",
+          "results": 15,
+          "quali": 16
+        },
         {
           "season": 1970,
           "round": 2,
@@ -7014,11 +7596,16 @@
     },
     {
       "id": "sprints",
-      "title": "Sprints separadas e completas (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 6, 6, 6, 6)",
+      "title": "Sprints separadas e completas (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 6, 6, 6, 6)",
       "ok": true,
-      "detail": "Sprints importadas por temporada: {1970: 0, 1971: 0, 1972: 0, 1973: 0, 1974: 0, 1975: 0, 1976: 0, 1977: 0, 1978: 0, 1979: 0, 1980: 0, 1981: 0, 1982: 0, 1983: 0, 1984: 0, 1985: 0, 1986: 0, 1987: 0, 1988: 0, 1989: 0, 1990: 0, 1991: 0, 1992: 0, 1993: 0, 1994: 0, 1995: 0, 1996: 0, 1997: 0, 1998: 0, 1999: 0, 2000: 0, 2001: 0, 2002: 0, 2003: 0, 2004: 0, 2005: 0, 2006: 0, 2007: 0, 2008: 0, 2009: 0, 2010: 0, 2011: 0, 2012: 0, 2013: 0, 2014: 0, 2015: 0, 2016: 0, 2017: 0, 2018: 0, 2019: 0, 2020: 0, 2021: 3, 2022: 3, 2023: 6, 2024: 6, 2025: 6, 2026: 6}.",
+      "detail": "Sprints importadas por temporada: {1965: 0, 1966: 0, 1967: 0, 1968: 0, 1969: 0, 1970: 0, 1971: 0, 1972: 0, 1973: 0, 1974: 0, 1975: 0, 1976: 0, 1977: 0, 1978: 0, 1979: 0, 1980: 0, 1981: 0, 1982: 0, 1983: 0, 1984: 0, 1985: 0, 1986: 0, 1987: 0, 1988: 0, 1989: 0, 1990: 0, 1991: 0, 1992: 0, 1993: 0, 1994: 0, 1995: 0, 1996: 0, 1997: 0, 1998: 0, 1999: 0, 2000: 0, 2001: 0, 2002: 0, 2003: 0, 2004: 0, 2005: 0, 2006: 0, 2007: 0, 2008: 0, 2009: 0, 2010: 0, 2011: 0, 2012: 0, 2013: 0, 2014: 0, 2015: 0, 2016: 0, 2017: 0, 2018: 0, 2019: 0, 2020: 0, 2021: 3, 2022: 3, 2023: 6, 2024: 6, 2025: 6, 2026: 6}.",
       "data": {
         "counts": {
+          "1965": 0,
+          "1966": 0,
+          "1967": 0,
+          "1968": 0,
+          "1969": 0,
           "1970": 0,
           "1971": 0,
           "1972": 0,
@@ -7083,9 +7670,29 @@
       "id": "champions",
       "title": "Campeões de pilotos e construtores conferem com a fonte externa (temporadas encerradas)",
       "ok": true,
-      "detail": "1970: rindt / team_lotus; 1971: stewart / tyrrell; 1972: emerson_fittipaldi / team_lotus; 1973: stewart / team_lotus; 1974: emerson_fittipaldi / mclaren; 1975: lauda / ferrari; 1976: hunt / ferrari; 1977: lauda / ferrari; 1978: mario_andretti / team_lotus; 1979: scheckter / ferrari; 1980: jones / williams; 1981: piquet / williams; 1982: keke_rosberg / ferrari; 1983: piquet / ferrari; 1984: lauda / mclaren; 1985: prost / mclaren; 1986: prost / williams; 1987: piquet / williams; 1988: senna / mclaren; 1989: prost / mclaren; 1990: senna / mclaren; 1991: senna / mclaren; 1992: mansell / williams; 1993: prost / williams; 1994: michael_schumacher / williams; 1995: michael_schumacher / benetton; 1996: damon_hill / williams; 1997: villeneuve / williams; 1998: hakkinen / mclaren; 1999: hakkinen / ferrari; 2000: michael_schumacher / ferrari; 2001: michael_schumacher / ferrari; 2002: michael_schumacher / ferrari; 2003: michael_schumacher / ferrari; 2004: michael_schumacher / ferrari; 2005: alonso / renault; 2006: alonso / renault; 2007: raikkonen / ferrari; 2008: hamilton / ferrari; 2009: button / brawn; 2010: vettel / red_bull; 2011: vettel / red_bull; 2012: vettel / red_bull; 2013: vettel / red_bull; 2014: hamilton / mercedes; 2015: hamilton / mercedes; 2016: rosberg / mercedes; 2017: hamilton / mercedes; 2018: hamilton / mercedes; 2019: hamilton / mercedes; 2020: hamilton / mercedes; 2021: max_verstappen / mercedes; 2022: max_verstappen / red_bull; 2023: max_verstappen / red_bull; 2024: max_verstappen / mclaren; 2025: norris / mclaren; 2026: antonelli / mercedes",
+      "detail": "1965: clark / lotus-climax; 1966: jack_brabham / brabham-repco; 1967: hulme / brabham-repco; 1968: hill / lotus-ford; 1969: stewart / matra-ford; 1970: rindt / team_lotus; 1971: stewart / tyrrell; 1972: emerson_fittipaldi / team_lotus; 1973: stewart / team_lotus; 1974: emerson_fittipaldi / mclaren; 1975: lauda / ferrari; 1976: hunt / ferrari; 1977: lauda / ferrari; 1978: mario_andretti / team_lotus; 1979: scheckter / ferrari; 1980: jones / williams; 1981: piquet / williams; 1982: keke_rosberg / ferrari; 1983: piquet / ferrari; 1984: lauda / mclaren; 1985: prost / mclaren; 1986: prost / williams; 1987: piquet / williams; 1988: senna / mclaren; 1989: prost / mclaren; 1990: senna / mclaren; 1991: senna / mclaren; 1992: mansell / williams; 1993: prost / williams; 1994: michael_schumacher / williams; 1995: michael_schumacher / benetton; 1996: damon_hill / williams; 1997: villeneuve / williams; 1998: hakkinen / mclaren; 1999: hakkinen / ferrari; 2000: michael_schumacher / ferrari; 2001: michael_schumacher / ferrari; 2002: michael_schumacher / ferrari; 2003: michael_schumacher / ferrari; 2004: michael_schumacher / ferrari; 2005: alonso / renault; 2006: alonso / renault; 2007: raikkonen / ferrari; 2008: hamilton / ferrari; 2009: button / brawn; 2010: vettel / red_bull; 2011: vettel / red_bull; 2012: vettel / red_bull; 2013: vettel / red_bull; 2014: hamilton / mercedes; 2015: hamilton / mercedes; 2016: rosberg / mercedes; 2017: hamilton / mercedes; 2018: hamilton / mercedes; 2019: hamilton / mercedes; 2020: hamilton / mercedes; 2021: max_verstappen / mercedes; 2022: max_verstappen / red_bull; 2023: max_verstappen / red_bull; 2024: max_verstappen / mclaren; 2025: norris / mclaren; 2026: antonelli / mercedes",
       "data": {
         "found": {
+          "1965": [
+            "clark",
+            "lotus-climax"
+          ],
+          "1966": [
+            "jack_brabham",
+            "brabham-repco"
+          ],
+          "1967": [
+            "hulme",
+            "brabham-repco"
+          ],
+          "1968": [
+            "hill",
+            "lotus-ford"
+          ],
+          "1969": [
+            "stewart",
+            "matra-ford"
+          ],
           "1970": [
             "rindt",
             "team_lotus"
@@ -7316,6 +7923,26 @@
           ]
         },
         "expected": {
+          "1965": [
+            "clark",
+            "lotus-climax"
+          ],
+          "1966": [
+            "jack_brabham",
+            "brabham-repco"
+          ],
+          "1967": [
+            "hulme",
+            "brabham-repco"
+          ],
+          "1968": [
+            "hill",
+            "lotus-ford"
+          ],
+          "1969": [
+            "stewart",
+            "matra-ford"
+          ],
           "1970": [
             "rindt",
             "team_lotus"
@@ -7562,14 +8189,14 @@
       "id": "driver_points_reconciliation",
       "title": "Pontos de corrida + sprint batem com a classificação oficial de pilotos",
       "ok": true,
-      "detail": "Todos os pilotos conferem. Ajustes oficiais aplicados: 1977 lauda (-2), 1977 reutemann (-1), 1979 depailler (-2), 1979 gilles_villeneuve (-6), 1979 jones (-3), 1979 regazzoni (-3), 1979 reutemann (-5), 1979 scheckter (-9), 1980 jones (-4), 1980 reutemann (-7), 1985 prost (-3), 1986 mansell (-2), 1986 prost (-2), 1987 piquet (-3), 1988 prost (-18), 1988 senna (-4), 1989 prost (-5), 1990 piquet (-1), 1990 prost (-2).",
+      "detail": "Todos os pilotos conferem. Ajustes oficiais aplicados: 1965 hill (-7), 1965 stewart (-1), 1966 jack_brabham (-3), 1966 rindt (-2), 1977 lauda (-2), 1977 reutemann (-1), 1979 depailler (-2), 1979 gilles_villeneuve (-6), 1979 jones (-3), 1979 regazzoni (-3), 1979 reutemann (-5), 1979 scheckter (-9), 1980 jones (-4), 1980 reutemann (-7), 1985 prost (-3), 1986 mansell (-2), 1986 prost (-2), 1987 piquet (-3), 1988 prost (-18), 1988 senna (-4), 1989 prost (-5), 1990 piquet (-1), 1990 prost (-2).",
       "data": []
     },
     {
       "id": "constructor_points_reconciliation",
       "title": "Pontos de corrida + sprint batem com a classificação oficial de construtores",
       "ok": true,
-      "detail": "Todos os construtores conferem. Ajustes oficiais aplicados: 2020 racing_point (-15), 1975 ferrari (-17), 1975 brabham (-7), 1975 mclaren (-12), 1975 tyrrell (-7), 1975 march (-2), 1976 ferrari (-16), 1976 mclaren (-14), 1976 tyrrell (-17), 1976 team_lotus (-3), 1976 brabham-alfa_romeo (-2), 1977 ferrari (-30), 1977 team_lotus (-5), 1977 mclaren (-9), 1977 shadow (-1), 1978 team_lotus (-30), 1978 ferrari (-7), 1978 brabham (-16), 1978 tyrrell (-3), 1978 mclaren (-1), 1970 team_lotus (-11), 1970 ferrari (-21), 1970 march (-7), 1970 mclaren-ford (-1), 1970 brm (-2), 1970 matra (-1), 1971 tyrrell (-15), 1971 brm (-6), 1971 march-ford (-3), 1971 ferrari (-11), 1971 lotus-ford (-4), 1971 mclaren (-3), 1971 matra (-1), 1971 surtees (-1), 1971 brabham (-2), 1972 tyrrell (-9), 1972 mclaren (-17), 1972 ferrari (-14), 1973 team_lotus (-16), 1973 tyrrell (-38), 1973 mclaren (-10), 1973 ferrari (-2), 1973 brm (-1), 1974 mclaren (-15), 1974 ferrari (-25), 1974 tyrrell (-8), 1974 team_lotus (-5), 1974 brabham (-11). Equipes excluídas do campeonato (não reconciliadas): 1994 benetton, 2007 mclaren.",
+      "detail": "Todos os construtores conferem. Ajustes oficiais aplicados: 2020 racing_point (-15), 1965 lotus-climax (-10), 1965 brm (-36), 1965 brabham-climax (-12), 1965 ferrari (-6), 1965 honda (-2), 1966 brabham-repco (-21), 1966 ferrari (-11), 1966 cooper-maserati (-19), 1966 brm (-12), 1967 brabham-repco (-33), 1967 lotus-ford (-6), 1967 cooper-maserati (-3), 1967 ferrari (-3), 1967 brm (-4), 1968 lotus-ford (-13), 1968 mclaren-ford (-7), 1968 ferrari (-5), 1968 cooper-brm (-6), 1968 brabham-repco (-2), 1969 matra-ford (-19), 1969 brabham-ford (-17), 1969 lotus-ford (-12), 1969 mclaren-ford (-11), 1975 ferrari (-17), 1975 brabham (-7), 1975 mclaren (-12), 1975 tyrrell (-7), 1975 march (-2), 1976 ferrari (-16), 1976 mclaren (-14), 1976 tyrrell (-17), 1976 team_lotus (-3), 1976 brabham-alfa_romeo (-2), 1977 ferrari (-30), 1977 team_lotus (-5), 1977 mclaren (-9), 1977 shadow (-1), 1978 team_lotus (-30), 1978 ferrari (-7), 1978 brabham (-16), 1978 tyrrell (-3), 1978 mclaren (-1), 1970 team_lotus (-11), 1970 ferrari (-21), 1970 march (-7), 1970 mclaren-ford (-1), 1970 brm (-2), 1970 matra (-1), 1971 tyrrell (-15), 1971 brm (-6), 1971 march-ford (-3), 1971 ferrari (-11), 1971 lotus-ford (-4), 1971 mclaren (-3), 1971 matra (-1), 1971 surtees (-1), 1971 brabham (-2), 1972 tyrrell (-9), 1972 mclaren (-17), 1972 ferrari (-14), 1973 team_lotus (-16), 1973 tyrrell (-38), 1973 mclaren (-10), 1973 ferrari (-2), 1973 brm (-1), 1974 mclaren (-15), 1974 ferrari (-25), 1974 tyrrell (-8), 1974 team_lotus (-5), 1974 brabham (-11). Equipes excluídas do campeonato (não reconciliadas): 1994 benetton, 2007 mclaren.",
       "data": []
     },
     {
@@ -7579,6 +8206,11 @@
       "detail": "Todos os GPs possuem volta mais rápida, exceto 1 ausência(s) real(is) documentada(s) na fonte.",
       "data": {
         "por_temporada": {
+          "1965": 10,
+          "1966": 9,
+          "1967": 11,
+          "1968": 12,
+          "1969": 11,
           "1970": 13,
           "1971": 11,
           "1972": 12,
@@ -7653,8 +8285,8 @@
       "ok": true,
       "detail": "Todos os GPs possuem pole identificada.",
       "data": {
-        "poles": 988,
-        "races": 988,
+        "poles": 1041,
+        "races": 1041,
         "sem_pole": []
       }
     },
@@ -7662,11 +8294,11 @@
       "id": "complementary_conflicts",
       "title": "Dados complementares coincidem com a fonte primária",
       "ok": true,
-      "detail": "0 conflito(s) em 632 registro(s) complementares.",
+      "detail": "0 conflito(s) em 685 registro(s) complementares.",
       "data": {
         "pole_conflicts": 0,
         "fastest_lap_conflicts": 0,
-        "complementary_rows": 632
+        "complementary_rows": 685
       }
     },
     {
@@ -7709,8 +8341,13 @@
       "id": "winners_count",
       "title": "Um vencedor por GP (contagem de vitórias por temporada)",
       "ok": true,
-      "detail": "Vencedores por temporada: {1970: 13, 1971: 11, 1972: 12, 1973: 15, 1974: 15, 1975: 14, 1976: 16, 1977: 17, 1978: 16, 1979: 15, 1980: 14, 1981: 15, 1982: 16, 1983: 15, 1984: 16, 1985: 16, 1986: 16, 1987: 16, 1988: 16, 1989: 16, 1990: 16, 1991: 16, 1992: 16, 1993: 16, 1994: 16, 1995: 17, 1996: 16, 1997: 17, 1998: 16, 1999: 16, 2000: 17, 2001: 17, 2002: 17, 2003: 16, 2004: 18, 2005: 19, 2006: 18, 2007: 17, 2008: 18, 2009: 17, 2010: 19, 2011: 19, 2012: 20, 2013: 19, 2014: 19, 2015: 19, 2016: 21, 2017: 20, 2018: 21, 2019: 21, 2020: 17, 2021: 22, 2022: 22, 2023: 22, 2024: 24, 2025: 24, 2026: 23}. Esperado nas encerradas: {1970: 13, 1971: 11, 1972: 12, 1973: 15, 1974: 15, 1975: 14, 1976: 16, 1977: 17, 1978: 16, 1979: 15, 1980: 14, 1981: 15, 1982: 16, 1983: 15, 1984: 16, 1985: 16, 1986: 16, 1987: 16, 1988: 16, 1989: 16, 1990: 16, 1991: 16, 1992: 16, 1993: 16, 1994: 16, 1995: 17, 1996: 16, 1997: 17, 1998: 16, 1999: 16, 2000: 17, 2001: 17, 2002: 17, 2003: 16, 2004: 18, 2005: 19, 2006: 18, 2007: 17, 2008: 18, 2009: 17, 2010: 19, 2011: 19, 2012: 20, 2013: 19, 2014: 19, 2015: 19, 2016: 21, 2017: 20, 2018: 21, 2019: 21, 2020: 17, 2021: 22, 2022: 22, 2023: 22, 2024: 24, 2025: 24, 2026: 23}; em andamento: {}.",
+      "detail": "Vencedores por temporada: {1965: 10, 1966: 9, 1967: 11, 1968: 12, 1969: 11, 1970: 13, 1971: 11, 1972: 12, 1973: 15, 1974: 15, 1975: 14, 1976: 16, 1977: 17, 1978: 16, 1979: 15, 1980: 14, 1981: 15, 1982: 16, 1983: 15, 1984: 16, 1985: 16, 1986: 16, 1987: 16, 1988: 16, 1989: 16, 1990: 16, 1991: 16, 1992: 16, 1993: 16, 1994: 16, 1995: 17, 1996: 16, 1997: 17, 1998: 16, 1999: 16, 2000: 17, 2001: 17, 2002: 17, 2003: 16, 2004: 18, 2005: 19, 2006: 18, 2007: 17, 2008: 18, 2009: 17, 2010: 19, 2011: 19, 2012: 20, 2013: 19, 2014: 19, 2015: 19, 2016: 21, 2017: 20, 2018: 21, 2019: 21, 2020: 17, 2021: 22, 2022: 22, 2023: 22, 2024: 24, 2025: 24, 2026: 23}. Esperado nas encerradas: {1965: 10, 1966: 9, 1967: 11, 1968: 12, 1969: 11, 1970: 13, 1971: 11, 1972: 12, 1973: 15, 1974: 15, 1975: 14, 1976: 16, 1977: 17, 1978: 16, 1979: 15, 1980: 14, 1981: 15, 1982: 16, 1983: 15, 1984: 16, 1985: 16, 1986: 16, 1987: 16, 1988: 16, 1989: 16, 1990: 16, 1991: 16, 1992: 16, 1993: 16, 1994: 16, 1995: 17, 1996: 16, 1997: 17, 1998: 16, 1999: 16, 2000: 17, 2001: 17, 2002: 17, 2003: 16, 2004: 18, 2005: 19, 2006: 18, 2007: 17, 2008: 18, 2009: 17, 2010: 19, 2011: 19, 2012: 20, 2013: 19, 2014: 19, 2015: 19, 2016: 21, 2017: 20, 2018: 21, 2019: 21, 2020: 17, 2021: 22, 2022: 22, 2023: 22, 2024: 24, 2025: 24, 2026: 23}; em andamento: {}.",
       "data": {
+        "1965": 10,
+        "1966": 9,
+        "1967": 11,
+        "1968": 12,
+        "1969": 11,
         "1970": 13,
         "1971": 11,
         "1972": 12,
@@ -7777,6 +8414,144 @@
       "round": null,
       "race": "Racing Point",
       "note": "Ajuste oficial de -15 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1965,
+      "round": null,
+      "race": "Lotus-Climax",
+      "note": "Ajuste oficial de -10 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1965,
+      "round": null,
+      "race": "BRM",
+      "note": "Ajuste oficial de -36 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1965,
+      "round": null,
+      "race": "Brabham-Climax",
+      "note": "Ajuste oficial de -12 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1965,
+      "round": null,
+      "race": "Ferrari",
+      "note": "Ajuste oficial de -6 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1965,
+      "round": null,
+      "race": "Honda",
+      "note": "Ajuste oficial de -2 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1966,
+      "round": null,
+      "race": "Brabham-Repco",
+      "note": "Ajuste oficial de -21 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1966,
+      "round": null,
+      "race": "Ferrari",
+      "note": "Ajuste oficial de -11 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1966,
+      "round": null,
+      "race": "Cooper-Maserati",
+      "note": "Ajuste oficial de -19 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1966,
+      "round": null,
+      "race": "BRM",
+      "note": "Ajuste oficial de -12 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1967,
+      "round": null,
+      "race": "Brabham-Repco",
+      "note": "Ajuste oficial de -33 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1967,
+      "round": null,
+      "race": "Lotus-Ford",
+      "note": "Ajuste oficial de -6 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1967,
+      "round": null,
+      "race": "Cooper-Maserati",
+      "note": "Ajuste oficial de -3 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1967,
+      "round": null,
+      "race": "Ferrari",
+      "note": "Ajuste oficial de -3 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1967,
+      "round": null,
+      "race": "BRM",
+      "note": "Ajuste oficial de -4 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1968,
+      "round": null,
+      "race": "Lotus-Ford",
+      "note": "Ajuste oficial de -13 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1968,
+      "round": null,
+      "race": "McLaren-Ford",
+      "note": "Ajuste oficial de -7 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1968,
+      "round": null,
+      "race": "Ferrari",
+      "note": "Ajuste oficial de -5 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1968,
+      "round": null,
+      "race": "Cooper-BRM",
+      "note": "Ajuste oficial de -6 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1968,
+      "round": null,
+      "race": "Brabham-Repco",
+      "note": "Ajuste oficial de -2 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1969,
+      "round": null,
+      "race": "Matra-Ford",
+      "note": "Ajuste oficial de -19 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1969,
+      "round": null,
+      "race": "Brabham-Ford",
+      "note": "Ajuste oficial de -17 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1969,
+      "round": null,
+      "race": "Lotus-Ford",
+      "note": "Ajuste oficial de -12 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
+    },
+    {
+      "season": 1969,
+      "round": null,
+      "race": "McLaren-Ford",
+      "note": "Ajuste oficial de -11 ponto(s) no campeonato de construtores não aparece nos resultados individuais; o valor oficial dos standings é mantido."
     },
     {
       "season": 1975,
@@ -8071,6 +8846,312 @@
       "round": 5,
       "race": "Monaco Grand Prix",
       "note": "Mick Schumacher não participou da classificação (acidente no treino livre) e largou do pit lane. 19 pilotos na classificação é o dado correto da fonte."
+    },
+    {
+      "season": 1965,
+      "round": 1,
+      "race": "South African Grand Prix",
+      "note": "Trevor Blokdyk fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 1,
+      "race": "South African Grand Prix",
+      "note": "Neville Lederle fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 1,
+      "race": "South African Grand Prix",
+      "note": "Brausch Niemann fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 1,
+      "race": "South African Grand Prix",
+      "note": "Ernie Pieterse fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 1,
+      "race": "South African Grand Prix",
+      "note": "Doug Serrurier fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 2,
+      "race": "Monaco Grand Prix",
+      "note": "Jochen Rindt fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 3,
+      "race": "Belgian Grand Prix",
+      "note": "Bob Anderson fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 5,
+      "race": "British Grand Prix",
+      "note": "Chris Amon fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 5,
+      "race": "British Grand Prix",
+      "note": "Alan Rollinson fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Bob Anderson fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Roberto Bussinello fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1965,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Ian Raby fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 2,
+      "race": "Belgian Grand Prix",
+      "note": "Phil Hill fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 3,
+      "race": "French Grand Prix",
+      "note": "Jim Clark fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 5,
+      "race": "Dutch Grand Prix",
+      "note": "Bruce McLaren fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Jean-Pierre Beltoise fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Piers Courage fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Hubert Hahne fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Hans Herrmann fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Jacky Ickx fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Jo Schlesser fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Gerhard Mitter fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Silvio Moser fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Nelson Piquet Jr. fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Alan Rees fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 6,
+      "race": "German Grand Prix",
+      "note": "Pedro Rodríguez fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1966,
+      "round": 9,
+      "race": "Mexican Grand Prix",
+      "note": "Mike Spence fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1967,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Gerhard Mitter fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1967,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Nelson Piquet Jr. fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1967,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Brian Redman fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1967,
+      "round": 8,
+      "race": "Canadian Grand Prix",
+      "note": "Jo Siffert fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1968,
+      "round": 6,
+      "race": "French Grand Prix",
+      "note": "Jackie Oliver fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1968,
+      "round": 8,
+      "race": "German Grand Prix",
+      "note": "Silvio Moser fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1968,
+      "round": 8,
+      "race": "German Grand Prix",
+      "note": "Nelson Piquet Jr. fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1968,
+      "round": 9,
+      "race": "Italian Grand Prix",
+      "note": "Mario Andretti fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1968,
+      "round": 9,
+      "race": "Italian Grand Prix",
+      "note": "Bobby Unser fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1968,
+      "round": 10,
+      "race": "Canadian Grand Prix",
+      "note": "Al Pease fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1968,
+      "round": 11,
+      "race": "United States Grand Prix",
+      "note": "Henri Pescarolo fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Kurt Ahrens fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Richard Attwood fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "François Cevert fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Johnny Servoz-Gavin fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Hubert Hahne fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Hans Herrmann fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Gerhard Mitter fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Xavier Perrot fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Henri Pescarolo fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Dieter Quester fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Rolf Stommelen fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 7,
+      "race": "German Grand Prix",
+      "note": "Peter Westbury fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 8,
+      "race": "Italian Grand Prix",
+      "note": "Ernesto Brambilla fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
     },
     {
       "season": 1970,
@@ -12001,6 +13082,12 @@
       "round": 9,
       "race": "Spanish Grand Prix",
       "note": "Lance Stroll fez a classificação mas não consta no resultado da corrida (DNS ou ausência na fonte). Nenhuma posição foi inventada."
+    },
+    {
+      "season": 1969,
+      "round": 1,
+      "race": "South African Grand Prix",
+      "note": "John Surtees consta no resultado (status: Engine) mas não na classificação da fonte."
     },
     {
       "season": 1970,

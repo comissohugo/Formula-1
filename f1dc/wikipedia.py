@@ -53,7 +53,11 @@ EN_RAW_URL = (
     "{season}_{race}&action=raw"
 )
 EN_PAGE_URL = "https://en.wikipedia.org/wiki/{season}_{race}"
-EN_FASTEST_LAP_SEASONS = {1970, 1971}
+# 1965-1969: as páginas de temporada em pt não trazem colunas separadas de
+# pole/volta rápida (1966-69) ou é mais seguro ler do infobox do GP (en), como
+# em 1970-1971. A volta rápida vem do infobox; a pole é conferida contra o P1
+# do qualifying importado da Wikipédia (en).
+EN_FASTEST_LAP_SEASONS = {1965, 1966, 1967, 1968, 1969, 1970, 1971}
 
 # Nomes que a Wikipédia usa de forma diferente do cadastro da fonte primária.
 DRIVER_ALIASES: dict[str, str] = {
@@ -68,6 +72,8 @@ DRIVER_ALIASES: dict[str, str] = {
     "jj lehto": "lehto",
     # Gimax é o nome de corrida de Carlo Franchi (1978, Itália).
     "carlo franchi": "gimax",
+    # Geki é o nome de corrida de Giacomo Russo (1965–1966).
+    "geki": "geki",
 }
 
 # Equipes que a Wikipédia (en) nomeia de forma diferente do cadastro da fonte
@@ -95,6 +101,9 @@ CONSTRUCTOR_ALIASES: dict[str, str] = {
     # fonte primária usa "Iso Marlboro" (constructor_id iso_marlboro).
     "iso": "iso_marlboro",
     "iso marlboro": "iso_marlboro",
+    # 1960s: nomes usados nas tabelas de qualifying da Wikipédia (en).
+    "eagle": "eagle-climax",
+    "anglo american racers": "eagle-climax",
 }
 
 
@@ -294,7 +303,19 @@ def parse_gp_infobox(wikitext: str) -> dict[str, str | None]:
 
     def linked(key: str) -> str | None:
         value = fields.get(key)
-        return _first_link(value) if value else None
+        if not value:
+            return None
+        link = _first_link(value)
+        if link:
+            return link
+        # 1965-1969: alguns infoboxes escrevem o nome sem wikilink
+        # (ex.: ``{{flagicon|UK}} Graham Hill``). Usamos o texto exibido,
+        # removendo predefinições, referências e ênfases.
+        text = re.sub(r"<ref[^>]*>.*?</ref>", " ", value, flags=re.S)
+        text = re.sub(r"\{\{[^{}]*\}\}", " ", text)
+        text = re.sub(r"<[^>]+>", " ", text)
+        text = text.replace("''", "").replace("'''", "")
+        return text.strip() or None
 
     return {
         "winner": linked("first driver"),

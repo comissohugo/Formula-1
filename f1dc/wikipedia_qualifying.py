@@ -65,6 +65,7 @@ WIKIPEDIA_MARKER = "wikipedia.org"
 # 1996 usa coluna de tempo; 1998 usa ``Lap Time``; 2000 usa tabelas
 # sem coluna de grid e predefinições {{sort}}/{{sortname}}; 2001 usa ``Lap``.
 SUPPORTED_SEASONS = (
+    1965, 1966, 1967, 1968, 1969,
     1970, 1971, 1972, 1973, 1974,
     1975, 1976, 1977, 1978, 1979,
     1980, 1981, 1982, 1983, 1984,
@@ -76,16 +77,38 @@ SUPPORTED_SEASONS = (
 # Rótulos de coluna de tempo encontrados nas páginas antigas: ``Time`` (2000),
 # ``Lap`` (2001), ``Lap Time`` (1998) e as duas sessões de 1990–1994, escritas
 # de várias formas conforme a página: ``Q1``/``Q2``, ``Q1 Time``/``Q2 Time`` ou
-# ``Friday Time``/``Saturday Time``.
+# ``Friday Time``/``Saturday Time``. Em 1967, algumas páginas (ex.: Alemanha)
+# usam três sessões livres/oficiais rotuladas como P1/P2/P3.
 TIME_LABELS = (
     "time", "lap", "lap time", "time gap",
     "q1", "q2", "q1 time", "q2 time",
     "friday time", "saturday time",
+    "p1", "p2", "p3",
 )
 
 # Em 1980, algumas páginas (Holanda, Itália, Canadá) chamam a coluna de equipe
 # de ``Team`` em vez de ``Constructor``. Ambos são o mesmo dado na tabela.
 CONSTRUCTOR_LABELS = ("constructor", "team")
+
+# A tabela da Wikipédia (en) escreve o chassi e o motor na mesma célula
+# ("Cooper-Ford", "Brabham-Ford"), mas o parser guarda só o chassi para a
+# resolução normal. Isso basta quando o piloto tem resultado na fonte primária
+# (a equipe vem do próprio resultado). Para quem só aparece na classificação,
+# o chassi isolado pode ser ambíguo: em 1965 "Cooper" foi usado com Climax,
+# BRM, Maserati e Ford. Nesses casos a combinação chassi-motor está na própria
+# célula e é fixada aqui, sem inferência.
+# Fontes: https://en.wikipedia.org/wiki/1965_South_African_Grand_Prix
+#         https://en.wikipedia.org/wiki/1965_British_Grand_Prix
+#         https://en.wikipedia.org/wiki/1966_German_Grand_Prix
+#         https://en.wikipedia.org/wiki/1969_German_Grand_Prix
+CONSTRUCTOR_OVERRIDES: dict[tuple[int, int, str], str] = {
+    (1965, 1, "blokdyk"): "cooper-ford",
+    (1965, 1, "lederle"): "lotus-climax",
+    (1965, 5, "rollinson"): "cooper-ford",
+    (1966, 6, "hans_herrmann"): "brabham-ford",
+    (1969, 7, "hahne"): "bmw",
+    (1969, 7, "westbury"): "brabham-ford",
+}
 
 MIN_CLASSIFIED = 10
 
@@ -208,6 +231,8 @@ def _header_label(line: str) -> str:
     label = re.sub(
         r"\{\{(?:[Aa]bbr|[Tt]ooltip)\|([^|}]*)(?:\|[^}]*)?\}\}", r"\1", label
     )
+    # 1967 Alemanha: as sessões P1/P2/P3 vêm em <span title="...">P1</span>.
+    label = re.sub(r"<[^>]+>", " ", label)
     return normalize_name(re.sub(r"\{\{.*?\}\}", " ", label))
 
 
@@ -261,7 +286,9 @@ def _split_rows(table: str) -> list[str]:
     colunas e perder a posição 2 daquela classificação.
     """
     table = re.sub(r"(?m)^\|-\|[ \t]*$", "|-", table)
-    return re.split(r"\n\|-", table)
+    # O separador pode trazer atributos (ex.: ``|- style="background:#fcc;"``).
+    # Consumimos a linha inteira para não tratar os atributos como célula.
+    return re.split(r"\n\|-[^\n]*", table)
 
 
 def parse_qualifying_table(wikitext: str) -> dict[str, Any]:
@@ -293,14 +320,44 @@ def parse_qualifying_table(wikitext: str) -> dict[str, Any]:
                     candidate_labels.append(
                         _header_label(piece if piece.startswith("!") else "!" + piece)
                     )
+        # 1967 Alemanha: o cabeçalho principal traz um colspan "Qualifying
+        # times" e as sessões P1/P2/P3 vêm na linha seguinte. Sem expandir esse
+        # sub-cabeçalho, a tabela fica sem coluna de tempo e é descartada.
+        extra_header_rows = 0
+        if (
+            not any(label in TIME_LABELS for label in candidate_labels)
+            and "" in candidate_labels
+            and header_index + 1 < len(chunks)
+        ):
+            sub_labels: list[str] = []
+            for line in chunks[header_index + 1].splitlines():
+                line = line.strip()
+                if not line.startswith("!"):
+                    continue
+                for piece in line.split("!!"):
+                    piece = piece.strip()
+                    if piece:
+                        sub_labels.append(
+                            _header_label(piece if piece.startswith("!") else "!" + piece)
+                        )
+            if sub_labels and any(label in TIME_LABELS for label in sub_labels):
+                empty_index = candidate_labels.index("")
+                candidate_labels = (
+                    candidate_labels[:empty_index]
+                    + sub_labels
+                    + candidate_labels[empty_index + 1 :]
+                )
+                extra_header_rows = 1
+
         if (
             "driver" in candidate_labels
             and any(label in CONSTRUCTOR_LABELS for label in candidate_labels)
             and any(label in TIME_LABELS for label in candidate_labels)
         ):
+            data_start = header_index + 1 + extra_header_rows
             count = sum(
                 1
-                for chunk in chunks[header_index + 1:]
+                for chunk in chunks[data_start:]
                 if re.fullmatch(r"\d+", _clean_cell(_strip_attributes(
                     next(
                         (line for line in chunk.strip().splitlines() if line.strip()),
@@ -312,7 +369,7 @@ def parse_qualifying_table(wikitext: str) -> dict[str, Any]:
                 best = {
                     "table": candidate,
                     "labels": candidate_labels,
-                    "data_start": header_index + 1,
+                    "data_start": data_start,
                     "count": count,
                 }
     if best is None:
@@ -611,6 +668,10 @@ def import_seasons(
                     constructor_id = _constructor_for(
                         conn, season, round_, driver_id, row["constructor"]
                     )
+                    if constructor_id is None:
+                        constructor_id = CONSTRUCTOR_OVERRIDES.get(
+                            (season, round_, driver_id)
+                        )
                     if constructor_id is None:
                         season_errors.append(
                             f"R{round_}: equipe não encontrada para {driver_id}"

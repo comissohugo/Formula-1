@@ -1487,6 +1487,61 @@ validação da base.
 
 ------------------------------------------------------------------------
 
+## 2026-12-07 --- Expansão histórica para 1965--1969
+
+-   **Decisão:** encerrar a expansão do século XX no recorte escolhido pelo
+    usuário: acrescentar as temporadas **1965 a 1969** e parar por aí (não
+    estender a 1950--1964). O recorte mantém a regra de nunca inventar dado:
+    ausente continua ausente e os standings oficiais vêm dos endpoints.
+-   **Arquivos alterados:** `f1dc/config.py`, `f1dc/wikipedia.py`,
+    `f1dc/wikipedia_qualifying.py`, `scripts/seed_wiki_entities.py`,
+    `data/f1.db`, `data/validation_report.json`, `README.md`, `app.py`,
+    `docs/PROJETO_F1.md`, `docs/CHANGELOG.md` e `tests/test_app_smoke.py`.
+-   **O que foi implementado:**
+    -   Jolpica importada para 1965--1969: 10, 9, 11, 12 e 11 GPs,
+        respectivamente (53 GPs; a base passa de 988 para **1.041 GPs** em
+        **62 temporadas**).
+    -   Qualifying complementado pela Wikipédia (en) nos 53 GPs (1965: 201
+        linhas; 1966: 175; 1967: 204; 1968: 235; 1969: 189), com
+        `source_url` e `fetched_at` por linha. As poles de 1965--1969 vêm do
+        P1 dessa classificação, como em 1970--1971.
+    -   Voltas rápidas complementadas pelo infobox das páginas de GP (en):
+        10 em 1965, 9 em 1966, 11 em 1967, 12 em 1968 e 11 em 1969.
+    -   Parser de qualifying estendido para sub-cabeçalhos P1/P2/P3 (1967
+        Alemanha), cabeçalhos e linhas com `<span>` e linhas `|- style=...`;
+        equipes ambíguas sem resultado na fonte primária resolvidas por
+        `CONSTRUCTOR_OVERRIDES` (chassi-motor documentado na célula).
+    -   `parse_gp_infobox` passou a aceitar vencedor/volta rápida sem
+        wikilink (ex.: `{{flagicon|UK}} Graham Hill`).
+    -   `scripts/seed_wiki_entities.py` cadastrou os 31 pilotos e as 4 equipes
+        que só aparecem no qualifying (incluindo Cooper-Ford e BMW), sem
+        inferir estatísticas.
+    -   Ajustes contábeis de pontos em `f1dc/config.py` para a regra de
+        descarte de resultados (1965--1968) e do melhor carro por equipe no
+        campeonato de construtores (1965--1969). Exemplos: 1965 Hill 47
+        brutos / 40 oficiais e Stewart 34 / 33; 1966 Brabham 45 / 42 e Rindt
+        24 / 22. Nenhum resultado importado foi alterado.
+    -   Campeões conferidos: Clark/Lotus-Climax (1965), Brabham/Brabham-Repco
+        (1966), Hulme/Brabham-Repco (1967), Hill/Lotus-Ford (1968) e
+        Stewart/Matra-Ford (1969).
+    -   Documentação e painel atualizados para **1965--2026**; o ranking do
+        século XX passa a cobrir **1965--1999** e avisa que faltam
+        1950--1964.
+    -   ZIP da base regenerado como
+        `exports/f1_data_center_1965_2026.zip` (3.369.909 bytes; 1.041 GPs,
+        23.347 resultados e 612 linhas de sprint).
+-   **Testes realizados:** validação da base `APROVADO` (19/19 checagens),
+    `pytest -q` com **79 passed** e `py_compile`; `wal_checkpoint(TRUNCATE)`
+    antes do commit.
+-   **Problemas conhecidos:** o recorte do século XX segue incompleto por
+    decisão de escopo (faltam 1950--1964). As provas mistas F1/F2 de 1967 e
+    1969 (Alemanha) mantêm carros F2 apenas no qualifying, com suporte do
+    seed e sem posições inventadas.
+-   **Próxima ação:** manter a rotina de atualização para 2027; qualquer
+    pedido de expansão para 1950--1964 é um novo escopo.
+
+------------------------------------------------------------------------
+
 ## Modelo para próximas atualizações
 
 ### AAAA-MM-DD --- Título da alteração
